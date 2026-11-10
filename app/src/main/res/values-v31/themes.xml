@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Folio" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Android 12+ dibuja su propio splash: fondo blanquecino y el logo completo como ícono. -->
+    <style name="Theme.Folio.Splash">
+        <item name="android:windowSplashScreenBackground">@color/folio_paper</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+    </style>
+</resources>

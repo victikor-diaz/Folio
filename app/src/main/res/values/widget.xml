@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_ink">#FF1B1B1F</color>
+    <color name="widget_muted">#FF5C5F66</color>
+    <color name="widget_faint">#FFB4B2AB</color>
+    <color name="widget_line">#FFE6E4DD</color>
+    <color name="widget_done">#FFA8A69E</color>
+    <color name="widget_today">#FFDCEFE2</color>
+
+    <string name="widget_description">Tu día: progreso, pendientes con casillas y botón para agregar</string>
+    <string name="widget_calendar_description">El mes navegable con tus tareas y eventos; toca un día para ver su agenda</string>
+
+    <style name="Theme.Folio.WidgetAction" parent="@android:style/Theme.NoDisplay" />
+</resources>

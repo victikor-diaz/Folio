@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="150.84dp"
+    android:viewportWidth="2340"
+    android:viewportHeight="2206">
+    <!-- Símbolo: dos cuadrados redondeados girados ±22.5°, recortados por la base. -->
+    <group>
+        <clip-path android:pathData="M0,0H2340V1169H0Z" />
+        <group android:pivotX="1170" android:scaleX="-1">
+            <group android:rotation="-22.5">
+                <path android:fillColor="@color/folio_green_dark" android:pathData="M-124.1,590H1390.1A180,180 0 0 1 1570.1,770V2284.2A180,180 0 0 1 1390.1,2464.2H-124.1A180,180 0 0 1 -304.1,2284.2V770A180,180 0 0 1 -124.1,590Z" />
+            </group>
+        </group>
+        <group android:rotation="-22.5">
+            <path android:fillColor="@color/folio_green" android:pathData="M-124.1,590H1390.1A180,180 0 0 1 1570.1,770V2284.2A180,180 0 0 1 1390.1,2464.2H-124.1A180,180 0 0 1 -304.1,2284.2V770A180,180 0 0 1 -124.1,590Z" />
+        </group>
+    </group>
+    <!-- F -->
+    <path
+        android:fillColor="@color/folio_green_text"
+        android:pathData="M154,1261H459V1335H238V1694H441V1768H238V2205H154Z" />
+    <!-- O -->
+    <path
+        android:fillColor="@color/folio_green_text"
+        android:fillType="evenOdd"
+        android:pathData="M640,1261H907A66,66 0 0 1 973,1327V2139A66,66 0 0 1 907,2205H640A66,66 0 0 1 574,2139V1327A66,66 0 0 1 640,1261ZM658,1335V2131H889V1335Z" />
+    <!-- L -->
+    <path
+        android:fillColor="@color/folio_green_text"
+        android:pathData="M1124,1261H1208V2131H1426V2205H1124Z" />
+    <!-- I -->
+    <path
+        android:fillColor="@color/folio_green_text"
+        android:pathData="M1545,1261H1629V2205H1545Z" />
+    <!-- O -->
+    <path
+        android:fillColor="@color/folio_green_text"
+        android:fillType="evenOdd"
+        android:pathData="M1853,1261H2120A66,66 0 0 1 2186,1327V2139A66,66 0 0 1 2120,2205H1853A66,66 0 0 1 1787,2139V1327A66,66 0 0 1 1853,1261ZM1871,1335V2131H2102V1335Z" />
+</vector>

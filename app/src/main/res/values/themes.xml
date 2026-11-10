@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Folio" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Solo para el arranque de MainActivity; MainActivity vuelve a Theme.Folio en onCreate. -->
+    <style name="Theme.Folio.Splash">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
+</resources>

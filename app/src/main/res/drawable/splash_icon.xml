@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: el ícono va en un lienzo de 240dp recortado a un círculo de 160dp; el logo cabe dentro. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/folio_logo"
+    android:insetLeft="94dp"
+    android:insetTop="98.6dp"
+    android:insetRight="94dp"
+    android:insetBottom="98.6dp" />

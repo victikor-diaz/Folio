@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- El símbolo (2340×1169 px del original) escalado a 62 de ancho y centrado en la zona segura. -->
+    <group
+        android:scaleX="0.026496"
+        android:scaleY="0.026496"
+        android:translateX="23"
+        android:translateY="38.51">
+        <!-- Símbolo: dos cuadrados redondeados girados ±22.5°, recortados por la base. -->
+        <group>
+            <clip-path android:pathData="M0,0H2340V1169H0Z" />
+            <group android:pivotX="1170" android:scaleX="-1">
+                <group android:rotation="-22.5">
+                    <path android:fillColor="@color/folio_green_dark" android:pathData="M-124.1,590H1390.1A180,180 0 0 1 1570.1,770V2284.2A180,180 0 0 1 1390.1,2464.2H-124.1A180,180 0 0 1 -304.1,2284.2V770A180,180 0 0 1 -124.1,590Z" />
+                </group>
+            </group>
+            <group android:rotation="-22.5">
+                <path android:fillColor="@color/folio_green" android:pathData="M-124.1,590H1390.1A180,180 0 0 1 1570.1,770V2284.2A180,180 0 0 1 1390.1,2464.2H-124.1A180,180 0 0 1 -304.1,2284.2V770A180,180 0 0 1 -124.1,590Z" />
+            </group>
+        </group>
+    </group>
+</vector>
