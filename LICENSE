@@ -1,0 +1,27 @@
+Copyright (c) 2026 Victor Manuel Díaz Ramírez. Todos los derechos reservados.
+
+Este repositorio es público para que se pueda leer como muestra de trabajo.
+Verlo no concede ninguna licencia: sin permiso escrito del autor no se permite
+copiar, modificar, distribuir, publicar, sublicenciar, vender ni usar este
+código, en todo o en parte. Solo aplica lo que permiten los Términos de
+servicio de GitHub para repositorios públicos (verlo y bifurcarlo dentro de
+GitHub).
+
+El nombre Folio, el logo, la identidad visual y los textos de la app tampoco
+están licenciados.
+
+Componentes de terceros, cada uno con su propia licencia:
+
+- Plus Jakarta Sans, de The Plus Jakarta Sans Project Authors: SIL Open Font
+  License 1.1. Ver docs/licencias/PlusJakartaSans-OFL.txt.
+- Nunito, de The Nunito Project Authors: SIL Open Font License 1.1.
+  Ver docs/licencias/Nunito-OFL.txt.
+- Manrope, de The Manrope Project Authors: SIL Open Font License 1.1.
+  Ver docs/licencias/Manrope-OFL.txt.
+- Iconos de Material Design, de Google: Apache License 2.0.
+  Ver docs/licencias/Apache-2.0.txt.
+- Gradle Wrapper (gradlew, gradlew.bat y gradle/wrapper/), de Gradle, Inc. y
+  los autores originales: Apache License 2.0. Ver docs/licencias/Apache-2.0.txt.
+- Logos de las insignias, de Simple Icons: CC0 1.0.
+- Dependencias de Gradle: la licencia de cada paquete, en
+  gradle/libs.versions.toml.
