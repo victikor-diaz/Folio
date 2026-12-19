@@ -401,7 +401,7 @@ private fun GapLine(minutes: Int) {
     )
 }
 
-/** Una clase: hora, materia, salón y profesor. */
+/** Una clase: hora, materia y salón. */
 @Composable
 fun ClassRow(item: ClassItem, status: String? = null, clashes: List<ClassItem> = emptyList(), onClick: () -> Unit) {
     val palette = Folio.colors
@@ -495,7 +495,7 @@ private fun WeekSummaryCard(week: WeekSummary, today: LocalDate) {
             SummaryLine("El ${weekdayName(it.day).lowercase()} no tienes clases.")
         }
         week.exams.forEach { (d, e) ->
-            SummaryLine("Parcial de ${e.title}: ${relativeDay(d, today).lowercase()} ${shortDate(d)}.", ExamColor)
+            SummaryLine("Parcial de ${e.title}: ${relativeDay(d, today).lowercase()}.", ExamColor)
         }
         val pending = week.days.sumOf { it.pendingTasks }
         if (pending > 0) SummaryLine(if (pending == 1) "1 tarea pendiente esta semana." else "$pending tareas pendientes esta semana.")

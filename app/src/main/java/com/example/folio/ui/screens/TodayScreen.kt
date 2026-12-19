@@ -61,7 +61,6 @@ import com.example.folio.util.dayOf
 import com.example.folio.util.longDate
 import com.example.folio.util.minuteLabel
 import com.example.folio.util.relativeDay
-import com.example.folio.util.shortDate
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
@@ -230,7 +229,7 @@ private fun WeekStrip(today: LocalDate, selected: LocalDate, data: FolioData, on
                     .weight(1f)
                     .height(64.dp)
                     .semantics {
-                        contentDescription = "${relativeDay(d, today)} ${shortDate(d)}" + if (hasItems) ", con pendientes" else ""
+                        contentDescription = relativeDay(d, today) + if (hasItems) ", con pendientes" else ""
                         this.selected = isSel
                     },
             ) {
