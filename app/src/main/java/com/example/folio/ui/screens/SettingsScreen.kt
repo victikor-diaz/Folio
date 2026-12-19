@@ -221,13 +221,18 @@ private fun AccountCard() {
             Column(Modifier.weight(1f)) {
                 Text(email ?: "Solo en este celular", style = MaterialTheme.typography.titleSmall)
                 Text(
-                    problem ?: if (email != null) "Sincronizado: tus otros celulares ven lo mismo."
-                    else "Inicia sesión para tener tus datos en todos tus celulares.",
+                    problem ?: when {
+                        !sync.available -> "Esta versión se compiló sin Firebase: tus datos se quedan aquí."
+                        email != null -> "Sincronizado: tus otros celulares ven lo mismo."
+                        else -> "Inicia sesión para tener tus datos en todos tus celulares."
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = if (problem != null) MaterialTheme.colorScheme.error else palette.muted,
                 )
             }
         }
+        // Sin Firebase no hay cuenta que ofrecer.
+        if (!sync.available) return@FolioCard
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (email == null) {

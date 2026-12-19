@@ -14,6 +14,7 @@ import com.example.folio.data.RoutineLog
 import com.example.folio.notify.ReminderKind
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.CollectionReference
@@ -44,8 +45,11 @@ import kotlinx.coroutines.tasks.await
  * La interfaz siempre lee de Room.
  */
 class CloudSync(private val app: FolioApplication) {
-    private val auth = FirebaseAuth.getInstance()
-    private val firestore = FirebaseFirestore.getInstance()
+    /** false si la app se compiló sin google-services.json: no hay cuenta ni nube. */
+    val available = FirebaseApp.getApps(app).isNotEmpty()
+
+    private val auth by lazy { FirebaseAuth.getInstance() }
+    private val firestore by lazy { FirebaseFirestore.getInstance() }
     private val mutex = Mutex()
     private var job: Job? = null
     private var uid: String? = null
@@ -53,13 +57,14 @@ class CloudSync(private val app: FolioApplication) {
     /** Último estado en el que Room y la nube coincidían. */
     private var known: Map<String, Doc> = emptyMap()
 
-    private val _email = MutableStateFlow(auth.currentUser?.email)
+    private val _email = MutableStateFlow(if (available) auth.currentUser?.email else null)
     val email: StateFlow<String?> = _email
 
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error
 
     fun start() {
+        if (!available) return
         auth.addAuthStateListener { onUser(it.currentUser?.uid) }
     }
 
