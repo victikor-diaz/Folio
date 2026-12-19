@@ -185,7 +185,7 @@ fun EditorHost(
     }
 }
 
-// ---------------------------------------------------------------- hojas
+// Hojas de edición.
 
 @Composable
 private fun ChooserSheet(
@@ -484,7 +484,7 @@ private fun ProjectEditor(
     }
 }
 
-// ---------------------------------------------------------------- piezas
+// Piezas que comparten los editores.
 
 /** Foto del proyecto: se ve en la lista, en las tareas y en los avisos. */
 @Composable

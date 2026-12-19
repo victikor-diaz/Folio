@@ -11,9 +11,8 @@ import com.example.folio.notify.ReminderKind
 import kotlinx.coroutines.launch
 
 /**
- * Recibe los toques de las listas de los widgets. Es una actividad sin ventana (Theme.NoDisplay)
- * porque una lista de widget solo admite una plantilla de toque, y abrir la app desde ahí
- * tiene que ser una actividad: la casilla marca y se cierra sin verse; el texto abre el editor.
+ * Recibe los toques de las listas de los widgets, sin mostrar ventana.
+ * La casilla marca el elemento y el texto abre su editor.
  */
 class WidgetActionActivity : Activity() {
 

@@ -39,8 +39,7 @@ data class FolioPalette(
     val logoFront: Color,
 )
 
-// Tonos fijos y bien separados (morado, azul, rojo, verde) para que no se confundan
-// en el calendario, sea cual sea el diseño elegido.
+// Tonos fijos y bien separados, para que no se confundan en el calendario.
 val BirthdayColor = Color(0xFF9333EA)
 val EventColor = Color(0xFF2563EB)
 val ExamColor = Color(0xFFDC2626)

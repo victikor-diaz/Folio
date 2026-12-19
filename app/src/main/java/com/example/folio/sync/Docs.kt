@@ -15,9 +15,8 @@ import com.example.folio.data.Subject
 import com.example.folio.data.Task
 
 /**
- * Cada elemento es un documento en users/{uid}/items. El id del documento es "tipo_id":
- * project_12, task_5, routine_3, event_7, subject_4, class_9. Las marcas de una rutina viven todas juntas en
- * logs_3 (campo "days"), para no tener un documento por cada día marcado.
+ * Cada elemento es un documento en users/{uid}/items con id "tipo_id", como task_5.
+ * Las marcas de una rutina van juntas en un solo documento, como logs_3.
  */
 typealias Doc = Map<String, Any?>
 
@@ -66,7 +65,7 @@ fun logsDoc(routineId: Long, days: Collection<Long>): Doc =
 @Suppress("UNCHECKED_CAST")
 fun Doc.days(): Set<Long> = (this["days"] as? List<Long>).orEmpty().toSet()
 
-// ------------------------------------------------------------- Room → documento
+// De Room a documento.
 
 private fun AlertSettings.toDoc(): Doc = mapOf(
     "mode" to mode.name,
@@ -152,7 +151,7 @@ fun ClassSession.toDoc(): Doc = mapOf(
     "room" to room,
 )
 
-// ------------------------------------------------------------- documento → Room
+// De documento a Room.
 
 private fun Doc.long(key: String, default: Long = 0): Long = (this[key] as? Number)?.toLong() ?: default
 private fun Doc.longOrNull(key: String): Long? = (this[key] as? Number)?.toLong()

@@ -105,10 +105,7 @@ fun todayProgress(data: FolioData, today: LocalDate): DayProgress {
     return DayProgress(routinesDone + tasksDone, total)
 }
 
-/**
- * La lista del widget Hoy, por secciones: Atrasadas, Hoy (por hora, con "Siguiente · en 40 min"
- * y "hace 2 h" para lo que ya pasó) y Hechas al final, tachadas, para poder desmarcarlas.
- */
+/** Lista del widget Hoy: atrasadas, lo de hoy por hora y lo hecho al final. */
 fun todayRows(data: FolioData, now: LocalDateTime): List<WidgetRow> {
     val today = now.toLocalDate()
     val epoch = today.toEpochDay()
@@ -288,10 +285,7 @@ suspend fun refreshWidgets(context: Context) {
     scheduleNextRefresh(context, data, now)
 }
 
-/**
- * Los textos "en 40 min" / "hace 2 h" envejecen: si hoy quedan cosas con hora se repinta
- * cada 15 min; si no, justo después de medianoche. La alarma no despierta el teléfono.
- */
+/** Repinta cada 15 min si hoy quedan cosas con hora; si no, después de medianoche. */
 private fun scheduleNextRefresh(context: Context, data: FolioData, now: LocalDateTime) {
     val today = now.toLocalDate()
     val agenda = data.agenda(today, today)

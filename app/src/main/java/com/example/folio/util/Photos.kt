@@ -17,14 +17,11 @@ import java.io.ByteArrayOutputStream
 import kotlin.math.max
 import kotlin.math.min
 
-/**
- * Fotos de proyecto: un JPEG cuadrado y pequeño guardado como texto Base64 dentro del propio
- * proyecto, así viaja con la sincronización y cabe en el intent de un aviso.
- */
+/** Fotos de proyecto: un JPEG pequeño en Base64, para que se sincronice y quepa en un aviso. */
 private const val PHOTO_PX = 320
 private const val PHOTO_QUALITY = 82
 
-/** Lee la imagen elegida, la recorta al centro en cuadrado y la reduce. null si no se pudo leer. */
+/** Recorta la imagen en cuadrado y la reduce; null si no se pudo leer. */
 suspend fun encodePhoto(context: Context, uri: Uri): String? = withContext(Dispatchers.IO) {
     runCatching {
         val source = loadScaled(context, uri) ?: return@runCatching null

@@ -1,9 +1,6 @@
 package com.example.folio.data
 
-/**
- * Proyectos y tareas iniciales, tomados de las hojas "MUCHO POR HACER"
- * (ToDo General + Hoja 4). Solo se insertan en la primera ejecución.
- */
+/** Proyectos y tareas iniciales; solo se insertan la primera vez que se abre la app. */
 object Seed {
     suspend fun run(db: FolioDatabase) {
         val projects = db.projects()

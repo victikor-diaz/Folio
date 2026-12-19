@@ -229,7 +229,7 @@ private fun DayPicker(monday: LocalDate, selected: LocalDate, today: LocalDate, 
     }
 }
 
-// ---------------------------------------------------------------- día
+// Vista del día.
 
 private fun LazyListScope.dayContent(summary: DaySummary, week: WeekSummary, today: LocalDate, onOpen: (EditorRequest) -> Unit) {
     item { DaySummaryCard(summary, today) }
@@ -464,7 +464,7 @@ fun ClassRow(item: ClassItem, status: String? = null, clashes: List<ClassItem> =
     }
 }
 
-// ---------------------------------------------------------------- semana
+// Vista de la semana.
 
 private fun LazyListScope.weekContent(week: WeekSummary, today: LocalDate, onOpen: (EditorRequest) -> Unit) {
     item { WeekSummaryCard(week, today) }

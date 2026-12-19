@@ -40,9 +40,8 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
 
 /**
- * Sincroniza Room con Firestore para que todos los celulares con la misma cuenta de Google
- * vean lo mismo. Room sigue siendo la fuente de la interfaz; esto solo copia cambios en
- * ambos sentidos. Funciona sin conexión: Firestore guarda las escrituras y las envía después.
+ * Copia los cambios entre Room y Firestore en ambos sentidos, también sin conexión.
+ * La interfaz siempre lee de Room.
  */
 class CloudSync(private val app: FolioApplication) {
     private val auth = FirebaseAuth.getInstance()
@@ -135,8 +134,8 @@ class CloudSync(private val app: FolioApplication) {
     }
 
     /**
-     * Primera vez de esta cuenta en este celular: si la nube ya tiene datos, reemplazan a los
-     * locales (así no se duplican los proyectos iniciales); si está vacía, se sube lo local.
+     * Primera vez de la cuenta en este celular: si la nube tiene datos, reemplazan a los locales;
+     * si está vacía, se sube lo local.
      */
     private suspend fun firstSync(items: CollectionReference) = mutex.withLock {
         val remote = items.get(Source.SERVER).await().toDocs()
@@ -153,12 +152,7 @@ class CloudSync(private val app: FolioApplication) {
         known = remote
     }
 
-    /**
-     * Tras actualizar la app: la versión anterior guardó en Room los documentos de la nube sin
-     * los campos que no conocía (p. ej. la foto), y subirlos tal cual los borraría de la nube.
-     * Se rellena cada campo vacío en Room con el de la nube; lo que Room sí tiene se conserva
-     * y se sube después, así un celular que aún tenga el dato lo devuelve a la nube.
-     */
+    /** Tras actualizar la app, rellena los campos nuevos con los de la nube para no borrarlos al subir. */
     private suspend fun recoverNewFields() = mutex.withLock {
         val local = app.db.snapshot()
         val filled = local.mapValues { (key, doc) ->
@@ -178,8 +172,7 @@ class CloudSync(private val app: FolioApplication) {
             if (doc == old) continue
             val ref = items.document(key)
             if (docType(key) == LOGS) {
-                // Unir/quitar días en vez de reemplazar: así dos celulares marcando días
-                // distintos sin conexión no se pisan.
+                // Une o quita días en vez de reemplazar, para que dos celulares sin conexión no se pisen.
                 val added = doc.days() - old?.days().orEmpty()
                 val removed = old?.days().orEmpty() - doc.days()
                 writes += {
@@ -211,8 +204,7 @@ class CloudSync(private val app: FolioApplication) {
 
     /** Trae a Room lo que cambió en la nube (desde otro celular). */
     private suspend fun pull(items: CollectionReference) = mutex.withLock {
-        // Se lee la caché en vez de usar el evento, porque ya incluye las escrituras propias
-        // más recientes y nunca está atrasada respecto a `known`.
+        // La caché ya incluye las escrituras propias más recientes; el evento puede venir atrasado.
         val remote = items.get(Source.CACHE).await().toDocs()
         apply(known, remote)
         known = remote

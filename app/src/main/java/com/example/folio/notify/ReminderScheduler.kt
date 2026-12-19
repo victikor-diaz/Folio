@@ -21,7 +21,7 @@ import java.time.ZoneId
 
 enum class ReminderKind { TASK, ROUTINE, EVENT }
 
-/** Cada aviso programado ocupa un "slot": 0..5 anticipaciones, 7 = vista previa, 8 = pospuesto, 9 = insistir. */
+/** Slots de cada aviso: 0..5 anticipaciones, 7 vista previa, 8 pospuesto, 9 insistir. */
 private const val SLOT_PREVIEW = 7
 const val SLOT_SNOOZE = 8
 const val SLOT_INSIST = 9
@@ -30,15 +30,14 @@ fun requestCode(kind: ReminderKind, id: Long, slot: Int): Int =
     kind.ordinal * 10_000_000 + (id % 1_000_000).toInt() * 10 + slot
 
 /**
- * Un solo id de notificación por elemento: los avisos repetidos se reemplazan.
- * La vista previa (id 0) usa su propio slot: una tarea daría 0, y Android no acepta 0
- * como id de la notificación de un servicio en primer plano.
+ * Un id por elemento, para que los avisos repetidos se reemplacen.
+ * La vista previa usa su propio slot porque Android no acepta el id 0.
  */
 fun notificationId(kind: ReminderKind, id: Long): Int = requestCode(kind, id, if (id == 0L) SLOT_PREVIEW else 0)
 
 private fun at(minute: Int): LocalTime = LocalTime.of(minute / 60, minute % 60)
 
-// ------------------------------------------------- "hora base" de cada elemento
+// Hora base de cada elemento, antes de restar la anticipación.
 
 fun nextTaskBase(t: Task, after: LocalDateTime): LocalDateTime? {
     val due = t.dueDay ?: return null
