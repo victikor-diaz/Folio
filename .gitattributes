@@ -1,0 +1,8 @@
+# Los archivos se guardan con saltos de línea LF en cualquier sistema.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.ttf binary
+*.webp binary
+*.png binary
+*.gif binary
