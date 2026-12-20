@@ -182,8 +182,8 @@ data class FolioData(
 }
 
 /**
- * [typeColor]: color del tipo (parcial, evento, tarea), para el borde del icono del proyecto.
- * [dotColor]: color del punto en el widget. [weight]: qué tipo manda si un proyecto tiene varios ese día.
+ * Marca de un día: [typeColor] va en el borde del icono y [dotColor] en el punto del widget.
+ * [weight] decide qué tipo manda si un proyecto tiene varios ese día.
  */
 data class DayMark(val typeColor: Color, val dotColor: Color, val project: Project?, val weight: Int)
 

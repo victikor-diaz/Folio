@@ -22,10 +22,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
 
-/**
- * Widget "Calendario": el mes (con ‹ › para moverse) y una lista desplazable.
- * Sin día elegido la lista muestra lo próximo; al tocar un día, la agenda de ese día.
- */
+/** Widget "Calendario": el mes y una lista con lo próximo, o con la agenda del día elegido. */
 class CalendarWidget : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = refreshAsync(context)

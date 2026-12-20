@@ -150,10 +150,7 @@ data class Subject(
     val notes: String = "",
 )
 
-/**
- * Un bloque fijo del horario semanal. Sin llave foránea a propósito: al sincronizar pueden
- * llegar clases antes que su materia; las clases huérfanas simplemente no se muestran.
- */
+/** Un bloque del horario semanal. Sin llave foránea: al sincronizar puede llegar antes que su materia. */
 @Entity(tableName = "class_sessions", indices = [Index("subjectId")])
 data class ClassSession(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,

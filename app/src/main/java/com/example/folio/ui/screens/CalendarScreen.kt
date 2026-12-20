@@ -269,8 +269,7 @@ private fun DayCell(
                 color = fg,
             )
             Spacer(Modifier.height(4.dp))
-            // Primero el icono de cada proyecto del día, luego un punto por lo que no tiene proyecto.
-            // Un icono por proyecto; el borde lleva el color de cada tipo que tiene ese día.
+            // Un icono por proyecto, con los colores de sus tipos en el borde; lo demás va como punto.
             val projects = marks.filter { it.project != null }.groupBy { it.project!!.id }.values
                 .map { ms -> ms.first().project!! to ms.sortedByDescending { it.weight }.map { it.typeColor }.distinct() }
                 .sortedByDescending { (_, colors) -> colors.size }

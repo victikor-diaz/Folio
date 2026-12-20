@@ -3,7 +3,6 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.google.services)
 }
 
 android {
@@ -42,6 +41,13 @@ android {
     buildFeatures {
         compose = true
     }
+}
+
+// Firebase se activa al poner app/google-services.json; sin él, la app guarda todo en el teléfono.
+if (file("google-services.json").exists()) {
+    apply(plugin = libs.plugins.google.services.get().pluginId)
+} else {
+    android.defaultConfig.resValue("string", "default_web_client_id", "")
 }
 
 dependencies {

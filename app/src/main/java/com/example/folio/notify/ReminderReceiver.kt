@@ -13,10 +13,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
 
-/**
- * Dispara los avisos, maneja Hecho / Posponer / Detener y reprograma todo
- * tras reiniciar el teléfono o cambiar la hora.
- */
+/** Lanza los avisos, atiende Hecho, Posponer y Detener, y reprograma todo al reiniciar o cambiar la hora. */
 class ReminderReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {

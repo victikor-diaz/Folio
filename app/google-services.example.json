@@ -1,0 +1,42 @@
+{
+  "project_info": {
+    "project_number": "NUMERO_DEL_PROYECTO",
+    "project_id": "ID_DEL_PROYECTO",
+    "storage_bucket": "ID_DEL_PROYECTO.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:NUMERO_DEL_PROYECTO:android:ID_DE_LA_APP",
+        "android_client_info": {
+          "package_name": "com.example.folio"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "CLIENTE_ANDROID.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.folio",
+            "certificate_hash": "SHA1_DE_TU_FIRMA"
+          }
+        },
+        {
+          "client_id": "CLIENTE_WEB.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "CLAVE_DE_LA_API"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -19,8 +19,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Hace sonar una alarma: tono en bucle con volumen creciente, vibración y
- * notificación en primer plano que abre [AlarmActivity]. Se apaga sola a los 3 min.
+ * Hace sonar una alarma con volumen creciente y vibración, y abre [AlarmActivity].
+ * Se apaga sola a los 3 min.
  */
 class AlarmService : Service() {
     private var player: MediaPlayer? = null

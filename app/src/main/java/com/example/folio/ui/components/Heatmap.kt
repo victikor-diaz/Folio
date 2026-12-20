@@ -42,8 +42,8 @@ import kotlin.math.ceil
 private val EDGE = 2.dp
 
 /**
- * Grid de actividad estilo contribuciones de GitHub: columnas = semanas,
- * filas = lunes…domingo. Arranca desplazado al final (la semana actual).
+ * Grid de actividad estilo GitHub: una columna por semana, de lunes a domingo.
+ * Arranca desplazado en la semana actual.
  */
 @Composable
 fun ActivityHeatmap(

@@ -132,10 +132,7 @@ internal fun SubjectEditor(
     }
 }
 
-/**
- * Un horario que se repite: los mismos días a la misma hora y en el mismo salón
- * (p. ej. lunes, miércoles y viernes de 13:00 a 14:30). Se guarda como una clase por día.
- */
+/** Los días que comparten hora y salón. Se guarda como una clase por día. */
 private data class TimeBlock(
     val days: Set<Int> = emptySet(),
     val start: Int = 7 * 60,
